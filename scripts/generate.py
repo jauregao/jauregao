@@ -32,15 +32,22 @@ GLYPHS = {
 }
 
 STACK = [
-    ("Node.js", "JS", "#5fa04e"), ("TypeScript", "TS", "#3178c6"), ("NestJS", "Ne", "#e0234e"),
-    ("React", "Re", "#61dafb"), ("Next.js", "N", "#f6eded"), ("PostgreSQL", "Pg", "#6c9bd2"),
-    ("Prisma", "Pr", "#8fa3bf"), ("Docker", "Dk", "#2496ed"), ("AWS", "aws", "#ff9900"),
-    ("Jest", "Je", "#c63d5a"), ("Express", "ex", "#d0d0d0"), ("MongoDB", "Mg", "#47a248"),
-    ("Redis", "Rd", "#ff6a5c"), ("JavaScript", "JS", "#f7df1e"), ("MySQL", "My", "#5d9bc0"),
-    ("Linux", ">_", "#fcc624"), ("Tailwind", "Tw", "#38bdf8"), ("Git", "git", "#f05032"),
-    ("Actions", "GA", "#58a6ff"), ("C#", "C#", "#b180d7"), (".NET", ".N", "#8b6cf0"),
-    ("Java", "Jv", "#f89820"), ("Spring", "Sp", "#6db33f"), ("Angular", "Ng", "#ff5a79"),
-    ("Python", "Py", "#ffd43b"),
+    ("product & design", [("Figma", "Fg", "#a259ff"), ("Design Systems", "DS", "#f472b6"),
+                          ("Accessibility", "a11y", "#4ade80")]),
+    ("front end", [("TypeScript", "TS", "#3178c6"), ("JavaScript", "JS", "#f7df1e"),
+                   ("React", "Re", "#61dafb"), ("Next.js", "N", "#f6eded"),
+                   ("Angular", "Ng", "#ff5a79"), ("Tailwind", "Tw", "#38bdf8")]),
+    ("back end", [("Node.js", "JS", "#5fa04e"), ("NestJS", "Ne", "#e0234e"), ("Express", "ex", "#d0d0d0"),
+                  ("Python", "Py", "#ffd43b"), ("C#", "C#", "#b180d7"), (".NET", ".N", "#8b6cf0")]),
+    ("data", [("PostgreSQL", "Pg", "#6c9bd2"), ("MySQL", "My", "#5d9bc0"), ("MongoDB", "Mg", "#47a248"),
+              ("Redis", "Rd", "#ff6a5c"), ("Prisma", "Pr", "#8fa3bf")]),
+    ("cloud & delivery", [("AWS", "aws", "#ff9900"), ("Docker", "Dk", "#2496ed"),
+                          ("GitHub Actions", "GA", "#58a6ff"), ("Linux", ">_", "#fcc624"),
+                          ("Git", "git", "#f05032")]),
+    ("quality & monitoring", [("Jest", "Je", "#c63d5a"), ("CloudWatch", "CW", "#ff4f8b"), ("Sentry", "Se", "#a78bfa"),
+                       ("Grafana", "Gf", "#f46800"), ("Prometheus", "Pm", "#e6522c"),
+                       ("Datadog", "Dd", "#9d6bd6")]),
+    ("ai", [("Coding Agents", "</>", "#d97757"), ("LLM Features", "LLM", "#2dd4bf")]),
 ]
 
 PROJECTS = [
@@ -124,21 +131,21 @@ def hero(user):
                                  SOFT if row < 1 else MAIN, cls="p",
                                  delay=0.3 + index * 0.12 + row * 0.04)
         x += 5 * cell + 24.6
-    body += text(40, 160, "Full Stack Software Engineer", 19, weight=700)
-    body += text(40, 185, "Back-end engineering and software architecture", 14, MUTED)
+    body += text(40, 160, "Product Engineer", 19, weight=700)
+    body += text(40, 185, "Full cycle: product, design, engineering and operations", 14, MUTED)
     body += text(40, 209, "Technical Lead @ Tecnopuc / PUCRS", 14, SOFT)
     body += rect(40, 225, 8, 8, MAIN, cls="b") + text(56, 233, user["location"], 12, MUTED)
-    svg("hero", 620, 256, body, "Amanda Oliveira, Full Stack Software Engineer, Technical Lead at Tecnopuc / PUCRS")
+    svg("hero", 620, 256, body, "Amanda Oliveira, Product Engineer, Technical Lead at Tecnopuc / PUCRS")
 
 
-def about(total):
+def about():
     rows = [
-        ("HEAD -> main", "leading the tech side @ Tecnopuc / PUCRS", "now"),
-        ("", "build APIs, web products and scalable systems with Node.js + TypeScript", "daily"),
-        ("", "focus on clarity, security, maintainability and software architecture", "always"),
-        ("", "also build interfaces with React and Next.js", "often"),
-        ("", f"made {total:,} contributions in the last year", "1y"),
-        ("", "init: hello, GitHub", "2023"),
+        ("HEAD -> main", "I turn product problems into shipped software, end to end", "product"),
+        ("", "design, front end, back end, deploy and observability", "full cycle"),
+        ("", "architecture, testing, security and CI/CD as part of the product", "craft"),
+        ("", "I build with coding agents and ship LLM features in products", "ai"),
+        ("", "technical lead @ Tecnopuc / PUCRS, 75+ developers mentored", "people"),
+        ("", "AWS Certified Cloud Practitioner", "cloud"),
     ]
     body = heading("about", "git log --graph")
     body += f'<path d="M31 62V{62 + 26 * (len(rows) - 1)}" stroke="{DEEP}" stroke-width="2"/>'
@@ -158,17 +165,22 @@ def about(total):
 
 
 def stack():
-    per_row, size_w, size_h = 9, 88, 62
-    body = heading("stack", f"ls ~/stack | wc -l  {len(STACK)}")
-    for i, (label, mark, color) in enumerate(STACK):
-        x = 26 + (i % per_row) * (size_w + 2.2)
-        y = 52 + (i // per_row) * (size_h + 8)
-        tile = rect(x, y, size_w - 4, size_h, PANEL, rx=6)
-        tile += text(x + 42, y + 31, mark, 19, color, 800, "middle")
-        tile += text(x + 42, y + 51, label, 10.5, TEXT, 600, "middle")
-        body += f'<g class="f" style="animation-delay:{i * 0.05:.2f}s">{tile}</g>'
-    height = 52 + math.ceil(len(STACK) / per_row) * (size_h + 8) + 10
-    svg("stack", W, height, body, "Stack: " + ", ".join(s[0] for s in STACK))
+    left, width, height, gap = 176, 108, 58, 8
+    items = [item for _, group in STACK for item in group]
+    body = heading("stack", f"ls ~/stack | wc -l  {len(items)}")
+    index = 0
+    for row, (area, group) in enumerate(STACK):
+        y = 52 + row * (height + gap)
+        body += text(24, y + height / 2 + 4, area, 12, ACCENT, 700)
+        for column, (label, mark, color) in enumerate(group):
+            x = left + column * (width + 3)
+            tile = rect(x, y, width - 3, height, PANEL, rx=6)
+            tile += text(x + width / 2 - 1.5, y + 29, mark, 18, color, 800, "middle")
+            tile += text(x + width / 2 - 1.5, y + 48, label, 10.5, TEXT, 600, "middle")
+            body += f'<g class="f" style="animation-delay:{index * 0.04:.2f}s">{tile}</g>'
+            index += 1
+    svg("stack", W, 52 + len(STACK) * (height + gap) + 10, body,
+        "Stack: " + "; ".join(f"{area}: {', '.join(i[0] for i in group)}" for area, group in STACK))
 
 
 def stats(user):
@@ -307,7 +319,7 @@ def main():
     user = fetch()
     total = user["contributionsCollection"]["contributionCalendar"]["totalContributions"]
     hero(user)
-    about(total)
+    about()
     stack()
     stats(user)
     streak(user)
