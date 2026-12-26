@@ -1,69 +1,34 @@
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=812FF1&height=120&section=header" alt="Decorative purple wave" />
-
-<h1 align="center">Hello, I'm Amanda Oliveira!</h1>
-
 <p align="center">
-  <strong>Full Stack Software Engineer focused on back-end engineering and software architecture.</strong>
+  <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaHpvMnZhZng1cjA0b254OGt3bDFvcTVxbmtmamNmbDBraTE2dzV6bCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/73Gqfz3m7TlL07Ebfs/source.gif" width="17.5%" alt="Animated pixel art of Josuke" />
+  <img src="assets/purple/hero.svg" width="74%" alt="Amanda Oliveira, Software Developer. Full cycle: product, design, engineering and operations. Technical Mentor at PUCRS." />
 </p>
 
-<img align="right" alt="Animated illustration of a motorcycle rider" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaHpvMnZhZng1cjA0b254OGt3bDFvcTVxbmtmamNmbDBraTE2dzV6bCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/73Gqfz3m7TlL07Ebfs/source.gif" width="120px" />
+<img src="assets/purple/about.svg" width="100%" alt="I turn product problems into shipped software, end to end: design, front end, back end, deploy and observability, with architecture, testing, security and CI/CD as part of the product. I build with coding agents and ship LLM features in products. Technical reference on my team, with 75+ developers mentored. AWS Certified Cloud Practitioner." />
 
-### About me
+<img src="assets/purple/stack.svg" width="100%" alt="Product and design: Figma, design systems, accessibility. Front end: TypeScript, JavaScript, React, Next.js, Angular, Tailwind CSS. Back end: Node.js, NestJS, Express, Python, C#, .NET. Data: PostgreSQL, MySQL, MongoDB, Redis, Prisma. Cloud and delivery: AWS, Docker, GitHub Actions, Linux, Git. Quality and observability: Jest, CloudWatch, Sentry, Grafana, Prometheus, Datadog. AI: coding agents, LLM features." />
 
-- I build APIs, web products, and scalable systems with **Node.js** and **TypeScript**.
-- I focus on clarity, security, maintainability, and thoughtful software architecture.
-- I also build interfaces with **React** and **Next.js**.
-- Currently **Technical Lead @ Tecnopuc / PUCRS**.
+<img src="assets/purple/stats.svg" width="100%" alt="GitHub stats and languages" />
 
-<br clear="right" />
+<img src="assets/purple/streak.svg" width="100%" alt="Contribution calendar and streaks" />
 
-## Core technologies
+<img src="assets/purple/projects.svg" width="100%" alt="Projects" />
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=nodejs,typescript,nestjs,react,nextjs,postgresql,prisma,docker,aws,jest" alt="Node.js, TypeScript, NestJS, React, Next.js, PostgreSQL, Prisma, Docker, AWS, and Jest" />
-</p>
-
-## Other Technologies
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=express,mongodb,redis,javascript,mysql,linux,tailwind,git,githubactions,cs,dotnet,java,spring,angular,python" alt="Express.js, MongoDB, Redis, gRPC, JavaScript, MySQL, Linux, Tailwind CSS, Git, GitHub Actions, C#, .NET, Java, Spring Boot, Angular, and Python" />
-</p>
-
-## Featured projects
-
-<p align="center">
-  <a href="https://github.com/jauregao/desafio-tec-coderlab">
-    <img src="https://img.shields.io/badge/Product_Manager-812FF1?style=for-the-badge&logo=github&logoColor=white" alt="Product Manager repository" />
-  </a>
-  <a href="https://github.com/orgs/Move-HandsOn/repositories">
-    <img src="https://img.shields.io/badge/Social_Network_for_Athletes-812FF1?style=for-the-badge&logo=github&logoColor=white" alt="Social Network for Athletes repositories" />
-  </a>
-</p>
-
-## Let's connect
-
-<p align="center">
-  <a href="https://jauregao.github.io/cv/files/Developer-Amanda_Oliveira.pdf">
-    <img src="https://img.shields.io/badge/Resume-812FF1?style=for-the-badge&logo=readme&logoColor=white" alt="View my resume" />
-  </a>
-  <a href="https://www.linkedin.com/in/amandaj-/">
-    <img src="https://img.shields.io/badge/LinkedIn-812FF1?style=for-the-badge&logo=linkedin&logoColor=white" alt="Connect with me on LinkedIn" />
-  </a>
-  <a href="mailto:amandajauregui.dev@gmail.com">
-    <img src="https://img.shields.io/badge/Email-812FF1?style=for-the-badge&logo=gmail&logoColor=white" alt="Send me an email" />
-  </a>
-  <a href="https://github.com/jauregao/">
-    <img src="https://img.shields.io/badge/GitHub-812FF1?style=for-the-badge&logo=github&logoColor=white" alt="Visit my GitHub profile" />
-  </a>
+  <a href="https://github.com/jauregao/desafio-tec-coderlab"><img src="assets/purple/project-1.svg" width="49%" alt="Product Manager repository" /></a>
+  <a href="https://github.com/Move-HandsOn/move-backend"><img src="assets/purple/project-2.svg" width="49%" alt="Move back end, social network for athletes" /></a>
 </p>
 
 <p align="center">
-  <a href="https://jauregao.github.io/">
-    <img src="https://img.shields.io/badge/Explore_my_Portfolio-812FF1?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Explore my portfolio" />
-  </a>
-  <a href="https://wa.me/5521978911990/">
-    <img src="https://img.shields.io/badge/Let's_talk_on_WhatsApp-812FF1?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Talk to me on WhatsApp" />
-  </a>
+  <a href="https://github.com/jauregao/finance-control"><img src="assets/purple/project-3.svg" width="49%" alt="Finance Control repository" /></a>
+  <a href="https://github.com/jauregao/ticket-sales-system"><img src="assets/purple/project-4.svg" width="49%" alt="Ticket sales system repository" /></a>
 </p>
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=812FF1&height=120&section=footer" alt="Decorative purple wave" />
+<p align="center">
+  <a href="https://jauregao.github.io/cv/files/Developer-Amanda_Oliveira.pdf"><img src="assets/purple/link-resume.svg" width="150" alt="View my resume" /></a>
+  <a href="https://www.linkedin.com/in/amandaj-/"><img src="assets/purple/link-linkedin.svg" width="150" alt="Connect with me on LinkedIn" /></a>
+  <a href="mailto:amandajauregui.dev@gmail.com"><img src="assets/purple/link-email.svg" width="150" alt="Send me an email" /></a>
+  <a href="https://jauregao.github.io/"><img src="assets/purple/link-portfolio.svg" width="150" alt="Explore my portfolio" /></a>
+  <a href="https://wa.me/5521978911990/"><img src="assets/purple/link-whatsapp.svg" width="150" alt="Talk to me on WhatsApp" /></a>
+</p>
+
+<img src="assets/purple/push.svg" width="100%" alt="git push origin main: everything up to date" />
