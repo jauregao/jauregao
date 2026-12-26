@@ -1,6 +1,6 @@
 <p align="center">
   <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaHpvMnZhZng1cjA0b254OGt3bDFvcTVxbmtmamNmbDBraTE2dzV6bCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/73Gqfz3m7TlL07Ebfs/source.gif" width="17.5%" alt="Animated pixel art of Josuke" />
-  <img src="assets/purple/hero.svg" width="74%" alt="Amanda Oliveira, Software Developer. Full cycle: product, design, engineering and operations. Technical reference on my team." />
+  <img src="assets/purple/hero.svg" width="74%" alt="Amanda Oliveira, Software Developer. Full cycle: product, design, engineering and operations. Technical Mentor at PUCRS." />
 </p>
 
 <img src="assets/purple/about.svg" width="100%" alt="I turn product problems into shipped software, end to end: design, front end, back end, deploy and observability, with architecture, testing, security and CI/CD as part of the product. I build with coding agents and ship LLM features in products. Technical reference on my team, with 75+ developers mentored. AWS Certified Cloud Practitioner." />

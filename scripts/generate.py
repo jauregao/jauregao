@@ -133,9 +133,9 @@ def hero(user):
         x += 5 * cell + 24.6
     body += text(40, 160, "Software Developer", 19, weight=700)
     body += text(40, 185, "Full cycle: product, design, engineering and operations", 14, MUTED)
-    body += text(40, 209, "Technical reference on my team", 14, SOFT)
+    body += text(40, 209, "Technical Mentor @ PUCRS", 14, SOFT)
     body += rect(40, 225, 8, 8, MAIN, cls="b") + text(56, 233, user["location"], 12, MUTED)
-    svg("hero", 620, 256, body, "Amanda Oliveira, Software Developer, technical reference on the team")
+    svg("hero", 620, 256, body, "Amanda Oliveira, Software Developer, Technical Mentor at PUCRS")
 
 
 def about():
