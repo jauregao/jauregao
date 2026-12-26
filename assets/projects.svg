@@ -7,4 +7,4 @@
 @keyframes grow{from{transform:scaleY(0)}}
 @keyframes fade{from{opacity:0}}
 @keyframes blink{50%{opacity:.25}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><rect width="860" height="54" rx="12" fill="#110607"/><rect x="24.0" y="24.0" width="10.0" height="10.0" rx="1.5" fill="#ff2b2b" class="b" /><text x="42" y="34" font-size="15" fill="#f6eded" font-weight="700" text-anchor="start" >projects</text><text x="126" y="34" font-size="12" fill="#a68b8c" font-weight="400" text-anchor="start" >gh repo list</text></svg>
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><rect width="860" height="54" rx="12" fill="#0e0919"/><rect x="24.0" y="24.0" width="10.0" height="10.0" rx="1.5" fill="#812ff1" class="b" /><text x="42" y="34" font-size="15" fill="#f2eefa" font-weight="700" text-anchor="start" >projects</text><text x="126" y="34" font-size="12" fill="#9e94b3" font-weight="400" text-anchor="start" >gh repo list</text></svg>

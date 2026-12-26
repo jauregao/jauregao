@@ -1,4 +1,7 @@
-<img src="assets/hero.svg" width="100%" alt="Amanda Oliveira, Full Stack Software Engineer focused on back-end engineering and software architecture. Technical Lead at Tecnopuc / PUCRS." />
+<p align="center">
+  <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaHpvMnZhZng1cjA0b254OGt3bDFvcTVxbmtmamNmbDBraTE2dzV6bCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/73Gqfz3m7TlL07Ebfs/source.gif" width="17.5%" alt="Animated pixel art of Josuke" />
+  <img src="assets/hero.svg" width="74%" alt="Amanda Oliveira, Full Stack Software Engineer focused on back-end engineering and software architecture. Technical Lead at Tecnopuc / PUCRS." />
+</p>
 
 <img src="assets/about.svg" width="100%" alt="I build APIs, web products and scalable systems with Node.js and TypeScript, focused on clarity, security, maintainability and software architecture. I also build interfaces with React and Next.js." />
 

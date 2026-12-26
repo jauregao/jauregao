@@ -1,28 +1,25 @@
-"""Build the "red squares" profile README assets.
+"""Build the purple "squares" profile README assets.
 
-Requirements: Python 3.10+, Pillow, and an authenticated GitHub CLI (`gh`).
+Requirements: Python 3.10+ and an authenticated GitHub CLI (`gh`).
 Usage: python scripts/generate.py
 """
 
 import datetime as dt
-import io
 import json
 import math
 import subprocess
 import textwrap
-import urllib.request
 from pathlib import Path
 from xml.sax.saxutils import escape
-
-from PIL import Image, ImageDraw, ImageEnhance, ImageOps
 
 LOGIN = "jauregao"
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 
-BG, PANEL = "#110607", "#1c0a0b"
-RED, DEEP, DARK, SOFT = "#ff2b2b", "#b3121a", "#4a0d10", "#ff7a70"
-TEXT, MUTED = "#f6eded", "#a68b8c"
+BG, PANEL = "#0e0919", "#181028"
+MAIN, DEEP, DARK, SOFT = "#812ff1", "#5b1fb0", "#33155f", "#bb8cff"
+ACCENT = "#a66bff"  # lighter purple, for readable text on the dark background
+TEXT, MUTED = "#f2eefa", "#9e94b3"
 FONT = "ui-monospace,'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',monospace"
 W = 860
 
@@ -64,7 +61,7 @@ PROJECTS = [
 LINKS = [("resume", "Resume"), ("linkedin", "LinkedIn"), ("email", "Email"),
          ("portfolio", "Portfolio"), ("whatsapp", "WhatsApp")]
 
-QUERY = """{user(login:"%s"){location avatarUrl(size:460)
+QUERY = """{user(login:"%s"){location
 pullRequests{totalCount} issues{totalCount}
 repositories(ownerAffiliations:OWNER,privacy:PUBLIC,first:100,isFork:false){totalCount
 nodes{stargazerCount primaryLanguage{name}}}
@@ -112,53 +109,26 @@ def svg(name, width, height, body, label):
 
 
 def heading(title, command, x=24, y=34):
-    return (rect(x, y - 10, 10, 10, RED, cls="b") + text(x + 18, y, title, 15, weight=700)
+    return (rect(x, y - 10, 10, 10, MAIN, cls="b") + text(x + 18, y, title, 15, weight=700)
             + text(x + 30 + len(title) * 9, y, command, 12, MUTED))
 
 
-def portrait(url, x0, y0, cells=62, step=3.9):
-    with urllib.request.urlopen(url) as response:
-        image = Image.open(io.BytesIO(response.read())).convert("L").resize((460, 460))
-    # Hand-drawn silhouette of the current avatar; adjust if the photo changes.
-    mask = Image.new("L", (460, 460), 0)
-    ImageDraw.Draw(mask).polygon(
-        [(195, 14), (270, 14), (318, 50), (340, 110), (340, 165), (348, 195), (336, 240),
-         (312, 282), (305, 305), (345, 325), (432, 362), (460, 405), (460, 460), (0, 460),
-         (0, 402), (45, 362), (125, 322), (165, 300), (160, 272), (138, 238), (124, 190),
-         (133, 165), (128, 110), (150, 50)], fill=255)
-    image = ImageOps.autocontrast(image, cutoff=1, mask=mask)
-    image = ImageEnhance.Sharpness(image).enhance(2.0)
-    small = image.resize((cells, cells), Image.LANCZOS)
-    inside = mask.resize((cells, cells), Image.LANCZOS)
-    palette = ["#2a0a0c", "#4f0f13", "#7d151a", "#ab1b20", "#d92426", "#ff3b36", "#ff7a6e", "#ffb3a8"]
-    out = []
-    for row in range(cells):
-        for col in range(cells):
-            if inside.getpixel((col, row)) < 128:
-                continue
-            level = (small.getpixel((col, row)) / 255) ** 0.95
-            out.append(rect(x0 + col * step, y0 + row * step, step - 0.7, step - 0.7,
-                            palette[min(7, int(level * 8))], rx=0.6, cls="p",
-                            delay=row * 0.025 + ((col * 7) % 11) * 0.02))
-    return "".join(out)
-
-
 def hero(user):
-    body = portrait(user["avatarUrl"], 22, 20)
-    name, cell, x = "AMANDA", 13.2, 298
+    body = ""
+    name, cell, x = "AMANDA", 13.2, 40
     for index, letter in enumerate(name):
         for row, bits in enumerate(GLYPHS[letter].split()):
             for col, bit in enumerate(bits):
                 if bit == "1":
-                    body += rect(x + col * cell, 46 + row * cell, cell - 2.2, cell - 2.2,
-                                 SOFT if row < 1 else RED, cls="p",
+                    body += rect(x + col * cell, 34 + row * cell, cell - 2.2, cell - 2.2,
+                                 SOFT if row < 1 else MAIN, cls="p",
                                  delay=0.3 + index * 0.12 + row * 0.04)
         x += 5 * cell + 24.6
-    body += text(300, 172, "Full Stack Software Engineer", 19, weight=700)
-    body += text(300, 197, "Back-end engineering and software architecture", 14, MUTED)
-    body += text(300, 221, "Technical Lead @ Tecnopuc / PUCRS", 14, SOFT)
-    body += rect(300, 237, 8, 8, RED, cls="b") + text(316, 245, user["location"], 12, MUTED)
-    svg("hero", W, 282, body, "Amanda Oliveira, Full Stack Software Engineer, Technical Lead at Tecnopuc / PUCRS")
+    body += text(40, 160, "Full Stack Software Engineer", 19, weight=700)
+    body += text(40, 185, "Back-end engineering and software architecture", 14, MUTED)
+    body += text(40, 209, "Technical Lead @ Tecnopuc / PUCRS", 14, SOFT)
+    body += rect(40, 225, 8, 8, MAIN, cls="b") + text(56, 233, user["location"], 12, MUTED)
+    svg("hero", 620, 256, body, "Amanda Oliveira, Full Stack Software Engineer, Technical Lead at Tecnopuc / PUCRS")
 
 
 def about(total):
@@ -174,12 +144,12 @@ def about(total):
     body += f'<path d="M31 62V{62 + 26 * (len(rows) - 1)}" stroke="{DEEP}" stroke-width="2"/>'
     for i, (ref, message, when) in enumerate(rows):
         y = 62 + i * 26
-        head = f'stroke="{RED}" stroke-width="2"' if i == 0 else ""
-        body += rect(26, y - 5, 10, 10, BG if i == 0 else RED, extra=head)
+        head = f'stroke="{MAIN}" stroke-width="2"' if i == 0 else ""
+        body += rect(26, y - 5, 10, 10, BG if i == 0 else MAIN, extra=head)
         line = text(50, y + 4, f"{i * 2654435761 % 0xfffffff + 0x1a2b3c4:07x}"[:7], 12, MUTED)
         offset = 112
         if ref:
-            line += text(offset, y + 4, f"({ref})", 12, RED, 700)
+            line += text(offset, y + 4, f"({ref})", 12, ACCENT, 700)
             offset += 112
         line += text(offset, y + 4, message, 12, weight=600)
         line += text(W - 24, y + 4, when, 11, MUTED, anchor="end")
@@ -217,7 +187,7 @@ def stats(user):
         height = max(8, 104 * math.log10(value + 1) / top)
         bar = "".join(
             rect(x, 178 - k * 8 - 6, 52, min(6, height - k * 8),
-                 SOFT if (k + 1) * 8 >= height else (RED if k % 2 else DEEP))
+                 SOFT if (k + 1) * 8 >= height else (MAIN if k % 2 else DEEP))
             for k in range(math.ceil(height / 8)))
         body += f'<g class="g" style="animation-delay:{i * 0.15:.2f}s">{bar}</g>'
         body += text(x + 26, 170 - height, f"{value:,}", 15, weight=700, anchor="middle")
@@ -236,7 +206,7 @@ def stats(user):
     by_rest = sorted(range(len(shown)), key=lambda i: -((shown[i][1] * 100 / total) % 1))
     for i in by_rest[:100 - sum(percents)]:
         percents[i] += 1
-    colors = [RED, "#f3dcd8", SOFT, DEEP, "#6b4448"]
+    colors = [MAIN, "#eadfff", SOFT, DEEP, "#574670"]
     body += heading("languages", "by repo", x=488)
     cells = [colors[i] for i, p in enumerate(percents) for _ in range(p)]
     for n, color in enumerate(cells):
@@ -280,14 +250,14 @@ def streak(user):
             last_month = first.month
         for day in week["contributionDays"]:
             count = day["contributionCount"]
-            color = "#26100f" if not count else [DARK, DEEP, RED, SOFT][sum(count > q for q in quart)]
+            color = "#1d1433" if not count else [DARK, DEEP, MAIN, SOFT][sum(count > q for q in quart)]
             body += rect(x0 + w * step, y0 + day["weekday"] * step, 10, 10, color, rx=2,
                          cls="p", delay=w * 0.03 + day["weekday"] * 0.02)
     for label, row in (("Mon", 1), ("Wed", 3), ("Fri", 5)):
         body += text(24, y0 + row * step + 9, label, 10, MUTED)
 
     plural = lambda n: f"{n} day" + ("" if n == 1 else "s")
-    body += text(722, 52, f"{calendar['totalContributions']:,}", 18, RED, 800)
+    body += text(722, 52, f"{calendar['totalContributions']:,}", 18, ACCENT, 800)
     body += text(722, 68, "contributions", 10, MUTED)
     body += text(722, 100, plural(current), 16, weight=700) + text(722, 115, "current streak", 10, MUTED)
     body += text(722, 142, plural(longest), 16, weight=700) + text(722, 157, "longest streak", 10, MUTED)
@@ -302,12 +272,12 @@ def streak(user):
 def projects():
     svg("projects", W, 54, heading("projects", "gh repo list"), "Projects")
     for index, (name, _, description, language, tags) in enumerate(PROJECTS):
-        body = text(20, 34, name, 16, RED, 800) + text(30 + len(name) * 9.8, 34, "Public", 10, MUTED)
-        for k, color in enumerate((DARK, DEEP, RED, SOFT)):
+        body = text(20, 34, name, 16, ACCENT, 800) + text(30 + len(name) * 9.8, 34, "Public", 10, MUTED)
+        for k, color in enumerate((DARK, DEEP, MAIN, SOFT)):
             body += rect(354 + k * 13, 24, 10, 10, color, cls="b", delay=k * 0.4)
         for n, line in enumerate(textwrap.wrap(description, 52)[:2]):
             body += text(20, 62 + n * 18, line, 12, MUTED)
-        body += rect(20, 112, 9, 9, RED) + text(35, 121, language, 11, weight=700)
+        body += rect(20, 112, 9, 9, MAIN) + text(35, 121, language, 11, weight=700)
         x = 120
         for tag in tags:
             body += text(x, 121, tag, 11, SOFT)
@@ -317,18 +287,18 @@ def projects():
 
 def buttons():
     for slug, label in LINKS:
-        body = rect(16, 18, 10, 10, RED, cls="b") + text(36, 28, label, 13, weight=700)
+        body = rect(16, 18, 10, 10, MAIN, cls="b") + text(36, 28, label, 13, weight=700)
         for k in range(8):
-            body += rect(36 + k * 9, 36, 6, 4, DEEP if k % 3 else RED, rx=1, cls="p", delay=k * 0.1)
+            body += rect(36 + k * 9, 36, 6, 4, DEEP if k % 3 else MAIN, rx=1, cls="p", delay=k * 0.1)
         svg(f"link-{slug}", 150, 50, body, label)
 
 
 def push(total):
-    body = text(24, 34, "$", 15, RED, 800) + text(44, 34, "git push origin main", 15, weight=700)
+    body = text(24, 34, "$", 15, ACCENT, 800) + text(44, 34, "git push origin main", 15, weight=700)
     body += text(24, 58, f"Writing objects: 100% ({total}/{total}), done.", 12, MUTED)
     for n in range(48):
-        body += rect(24 + n * 13.4, 72, 10, 10, SOFT if n >= 40 else RED, cls="p", delay=n * 0.05)
-    body += text(W - 24, 81, "Everything up-to-date", 11, RED, anchor="end")
+        body += rect(24 + n * 13.4, 72, 10, 10, SOFT if n >= 40 else MAIN, cls="p", delay=n * 0.05)
+    body += text(W - 24, 81, "Everything up-to-date", 11, ACCENT, anchor="end")
     svg("push", W, 104, body, "git push origin main: everything up-to-date")
 
 
