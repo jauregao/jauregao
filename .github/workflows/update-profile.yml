@@ -1,0 +1,42 @@
+name: Update profile stats
+
+on:
+  schedule:
+    - cron: "0 9 * * 1" # Mondays, 09:00 UTC (06:00 in Brasilia)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Regenerate images
+        env:
+          # Read-only personal token, so private pull requests and issues are counted.
+          GH_TOKEN: ${{ secrets.STATS_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::Add the STATS_TOKEN repository secret before running this workflow."
+            exit 1
+          fi
+          python3 scripts/generate.py
+
+      - name: Commit changes
+        run: |
+          git add assets
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update profile stats"
+          git push
