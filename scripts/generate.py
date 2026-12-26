@@ -131,11 +131,11 @@ def hero(user):
                                  SOFT if row < 1 else MAIN, cls="p",
                                  delay=0.3 + index * 0.12 + row * 0.04)
         x += 5 * cell + 24.6
-    body += text(40, 160, "Product Engineer", 19, weight=700)
+    body += text(40, 160, "Software Developer", 19, weight=700)
     body += text(40, 185, "Full cycle: product, design, engineering and operations", 14, MUTED)
-    body += text(40, 209, "Technical Lead @ Tecnopuc / PUCRS", 14, SOFT)
+    body += text(40, 209, "Technical reference on my team", 14, SOFT)
     body += rect(40, 225, 8, 8, MAIN, cls="b") + text(56, 233, user["location"], 12, MUTED)
-    svg("hero", 620, 256, body, "Amanda Oliveira, Product Engineer, Technical Lead at Tecnopuc / PUCRS")
+    svg("hero", 620, 256, body, "Amanda Oliveira, Software Developer, technical reference on the team")
 
 
 def about():
@@ -144,7 +144,7 @@ def about():
         ("", "design, front end, back end, deploy and observability", "full cycle"),
         ("", "architecture, testing, security and CI/CD as part of the product", "craft"),
         ("", "I build with coding agents and ship LLM features in products", "ai"),
-        ("", "technical lead @ Tecnopuc / PUCRS, 75+ developers mentored", "people"),
+        ("", "technical reference on my team, 75+ developers mentored", "team"),
         ("", "AWS Certified Cloud Practitioner", "cloud"),
     ]
     body = heading("about", "git log --graph")

@@ -1,9 +1,9 @@
 <p align="center">
   <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaHpvMnZhZng1cjA0b254OGt3bDFvcTVxbmtmamNmbDBraTE2dzV6bCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/73Gqfz3m7TlL07Ebfs/source.gif" width="17.5%" alt="Animated pixel art of Josuke" />
-  <img src="assets/purple/hero.svg" width="74%" alt="Amanda Oliveira, Product Engineer. Full cycle: product, design, engineering and operations. Technical Lead at Tecnopuc / PUCRS." />
+  <img src="assets/purple/hero.svg" width="74%" alt="Amanda Oliveira, Software Developer. Full cycle: product, design, engineering and operations. Technical reference on my team." />
 </p>
 
-<img src="assets/purple/about.svg" width="100%" alt="I turn product problems into shipped software, end to end: design, front end, back end, deploy and observability, with architecture, testing, security and CI/CD as part of the product. I build with coding agents and ship LLM features in products. Technical lead at Tecnopuc / PUCRS with 75+ developers mentored. AWS Certified Cloud Practitioner." />
+<img src="assets/purple/about.svg" width="100%" alt="I turn product problems into shipped software, end to end: design, front end, back end, deploy and observability, with architecture, testing, security and CI/CD as part of the product. I build with coding agents and ship LLM features in products. Technical reference on my team, with 75+ developers mentored. AWS Certified Cloud Practitioner." />
 
 <img src="assets/purple/stack.svg" width="100%" alt="Product and design: Figma, design systems, accessibility. Front end: TypeScript, JavaScript, React, Next.js, Angular, Tailwind CSS. Back end: Node.js, NestJS, Express, Python, C#, .NET. Data: PostgreSQL, MySQL, MongoDB, Redis, Prisma. Cloud and delivery: AWS, Docker, GitHub Actions, Linux, Git. Quality and observability: Jest, CloudWatch, Sentry, Grafana, Prometheus, Datadog. AI: coding agents, LLM features." />
 
