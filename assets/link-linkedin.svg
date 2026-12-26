@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="50" viewBox="0 0 150 50" role="img" aria-label="LinkedIn"><title>LinkedIn</title><style>text{font-family:ui-monospace,'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',monospace}
+.p{animation:pop .45s ease-out backwards;transform-box:fill-box;transform-origin:center}
+.g{animation:grow .7s ease-out backwards;transform-box:fill-box;transform-origin:bottom}
+.f{animation:fade .6s ease-out backwards}
+.b{animation:blink 1.6s steps(1) infinite}
+@keyframes pop{from{opacity:0;transform:scale(0)}}
+@keyframes grow{from{transform:scaleY(0)}}
+@keyframes fade{from{opacity:0}}
+@keyframes blink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><rect width="150" height="50" rx="12" fill="#110607"/><rect x="16.0" y="18.0" width="10.0" height="10.0" rx="1.5" fill="#ff2b2b" class="b" /><text x="36" y="28" font-size="13" fill="#f6eded" font-weight="700" text-anchor="start" >LinkedIn</text><rect x="36.0" y="36.0" width="6.0" height="4.0" rx="1" fill="#ff2b2b" class="p" style="animation-delay:0.00s" /><rect x="45.0" y="36.0" width="6.0" height="4.0" rx="1" fill="#b3121a" class="p" style="animation-delay:0.10s" /><rect x="54.0" y="36.0" width="6.0" height="4.0" rx="1" fill="#b3121a" class="p" style="animation-delay:0.20s" /><rect x="63.0" y="36.0" width="6.0" height="4.0" rx="1" fill="#ff2b2b" class="p" style="animation-delay:0.30s" /><rect x="72.0" y="36.0" width="6.0" height="4.0" rx="1" fill="#b3121a" class="p" style="animation-delay:0.40s" /><rect x="81.0" y="36.0" width="6.0" height="4.0" rx="1" fill="#b3121a" class="p" style="animation-delay:0.50s" /><rect x="90.0" y="36.0" width="6.0" height="4.0" rx="1" fill="#ff2b2b" class="p" style="animation-delay:0.60s" /><rect x="99.0" y="36.0" width="6.0" height="4.0" rx="1" fill="#b3121a" class="p" style="animation-delay:0.70s" /></svg>
