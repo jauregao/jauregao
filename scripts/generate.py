@@ -14,7 +14,7 @@ from xml.sax.saxutils import escape
 
 LOGIN = "jauregao"
 ROOT = Path(__file__).resolve().parent.parent
-ASSETS = ROOT / "assets"
+ASSETS = ROOT / "assets" / "purple"
 
 BG, PANEL = "#0e0919", "#181028"
 MAIN, DEEP, DARK, SOFT = "#812ff1", "#5b1fb0", "#33155f", "#bb8cff"
@@ -303,7 +303,7 @@ def push(total):
 
 
 def main():
-    ASSETS.mkdir(exist_ok=True)
+    ASSETS.mkdir(parents=True, exist_ok=True)
     user = fetch()
     total = user["contributionsCollection"]["contributionCalendar"]["totalContributions"]
     hero(user)
