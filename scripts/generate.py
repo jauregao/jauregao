@@ -2,6 +2,8 @@
 
 Requirements: Python 3.10+ and an authenticated GitHub CLI (`gh`).
 Usage: python scripts/generate.py
+
+Runs weekly through .github/workflows/update-profile.yml (needs the STATS_TOKEN secret).
 """
 
 import datetime as dt
