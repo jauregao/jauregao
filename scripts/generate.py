@@ -72,16 +72,34 @@ LINKS = [("resume", "Resume"), ("linkedin", "LinkedIn"), ("email", "Email"),
 
 QUERY = """{user(login:"%s"){location
 pullRequests{totalCount} issues{totalCount}
-repositories(ownerAffiliations:OWNER,privacy:PUBLIC,first:100,isFork:false){totalCount
-nodes{stargazerCount primaryLanguage{name}}}
 contributionsCollection{totalCommitContributions
 contributionCalendar{totalContributions weeks{contributionDays{date contributionCount weekday}}}}}}""" % LOGIN
 
 
-def fetch():
-    out = subprocess.run(["gh", "api", "graphql", "-f", f"query={QUERY}"],
-                         check=True, capture_output=True).stdout
+# Public and private repositories: only aggregated counts end up in the images.
+REPOS_QUERY = """query($after:String){user(login:"%s"){
+repositories(ownerAffiliations:OWNER,first:100,isFork:false,after:$after){totalCount
+pageInfo{hasNextPage endCursor}
+nodes{stargazerCount primaryLanguage{name}}}}}""" % LOGIN
+
+
+def graphql(query, **variables):
+    args = ["gh", "api", "graphql", "-f", f"query={query}"]
+    for key, value in variables.items():
+        args += ["-f", f"{key}={value}"]
+    out = subprocess.run(args, check=True, capture_output=True).stdout
     return json.loads(out.decode("utf-8"))["data"]["user"]
+
+
+def fetch():
+    user = graphql(QUERY)
+    page = graphql(REPOS_QUERY)["repositories"]
+    nodes = page["nodes"]
+    while page["pageInfo"]["hasNextPage"]:
+        page = graphql(REPOS_QUERY, after=page["pageInfo"]["endCursor"])["repositories"]
+        nodes += page["nodes"]
+    user["repositories"] = {"totalCount": page["totalCount"], "nodes": nodes}
+    return user
 
 
 def text(x, y, value, size=13, fill=TEXT, weight=400, anchor="start", extra=""):
