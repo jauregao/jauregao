@@ -72,16 +72,34 @@ LINKS = [("resume", "Resume"), ("linkedin", "LinkedIn"), ("email", "Email"),
 
 QUERY = """{user(login:"%s"){location
 pullRequests{totalCount} issues{totalCount}
-repositories(ownerAffiliations:OWNER,privacy:PUBLIC,first:100,isFork:false){totalCount
-nodes{stargazerCount primaryLanguage{name}}}
 contributionsCollection{totalCommitContributions
 contributionCalendar{totalContributions weeks{contributionDays{date contributionCount weekday}}}}}}""" % LOGIN
 
 
-def fetch():
-    out = subprocess.run(["gh", "api", "graphql", "-f", f"query={QUERY}"],
-                         check=True, capture_output=True).stdout
+# Public and private repositories: only aggregated counts end up in the images.
+REPOS_QUERY = """query($after:String){user(login:"%s"){
+repositories(ownerAffiliations:OWNER,first:100,isFork:false,after:$after){totalCount
+pageInfo{hasNextPage endCursor}
+nodes{stargazerCount primaryLanguage{name}}}}}""" % LOGIN
+
+
+def graphql(query, **variables):
+    args = ["gh", "api", "graphql", "-f", f"query={query}"]
+    for key, value in variables.items():
+        args += ["-f", f"{key}={value}"]
+    out = subprocess.run(args, check=True, capture_output=True).stdout
     return json.loads(out.decode("utf-8"))["data"]["user"]
+
+
+def fetch():
+    user = graphql(QUERY)
+    page = graphql(REPOS_QUERY)["repositories"]
+    nodes = page["nodes"]
+    while page["pageInfo"]["hasNextPage"]:
+        page = graphql(REPOS_QUERY, after=page["pageInfo"]["endCursor"])["repositories"]
+        nodes += page["nodes"]
+    user["repositories"] = {"totalCount": page["totalCount"], "nodes": nodes}
+    return user
 
 
 def text(x, y, value, size=13, fill=TEXT, weight=400, anchor="start", extra=""):
@@ -213,14 +231,14 @@ def stats(user):
             key = repo["primaryLanguage"]["name"]
             counts[key] = counts.get(key, 0) + 1
     ranked = sorted(counts.items(), key=lambda item: -item[1])
-    shown = ranked[:4] + [("Other", sum(n for _, n in ranked[4:]))]
+    shown = ranked[:5] + [("Other", sum(n for _, n in ranked[5:]))]
     total = sum(n for _, n in shown)
     # Largest-remainder rounding, so the 100 squares match the legend.
     percents = [int(n * 100 / total) for _, n in shown]
     by_rest = sorted(range(len(shown)), key=lambda i: -((shown[i][1] * 100 / total) % 1))
     for i in by_rest[:100 - sum(percents)]:
         percents[i] += 1
-    colors = [MAIN, "#eadfff", SOFT, DEEP, "#574670"]
+    colors = [MAIN, "#eadfff", SOFT, DEEP, "#8d74c4", "#453759"]
     body += heading("languages", "by repo", x=488)
     cells = [colors[i] for i, p in enumerate(percents) for _ in range(p)]
     for n, color in enumerate(cells):
