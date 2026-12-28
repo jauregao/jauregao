@@ -213,14 +213,14 @@ def stats(user):
             key = repo["primaryLanguage"]["name"]
             counts[key] = counts.get(key, 0) + 1
     ranked = sorted(counts.items(), key=lambda item: -item[1])
-    shown = ranked[:4] + [("Other", sum(n for _, n in ranked[4:]))]
+    shown = ranked[:5] + [("Other", sum(n for _, n in ranked[5:]))]
     total = sum(n for _, n in shown)
     # Largest-remainder rounding, so the 100 squares match the legend.
     percents = [int(n * 100 / total) for _, n in shown]
     by_rest = sorted(range(len(shown)), key=lambda i: -((shown[i][1] * 100 / total) % 1))
     for i in by_rest[:100 - sum(percents)]:
         percents[i] += 1
-    colors = [MAIN, "#eadfff", SOFT, DEEP, "#574670"]
+    colors = [MAIN, "#eadfff", SOFT, DEEP, "#8d74c4", "#453759"]
     body += heading("languages", "by repo", x=488)
     cells = [colors[i] for i, p in enumerate(percents) for _ in range(p)]
     for n, color in enumerate(cells):
