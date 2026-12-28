@@ -27,7 +27,7 @@
   <a href="https://jauregao.github.io/cv/files/Developer-Amanda_Oliveira.pdf"><img src="assets/purple/link-resume.svg" width="150" alt="View my resume" /></a>
   <a href="https://www.linkedin.com/in/amandaj-/"><img src="assets/purple/link-linkedin.svg" width="150" alt="Connect with me on LinkedIn" /></a>
   <a href="mailto:amandajauregui.dev@gmail.com"><img src="assets/purple/link-email.svg" width="150" alt="Send me an email" /></a>
-  <a href="https://jauregao.github.io/"><img src="assets/purple/link-portfolio.svg" width="150" alt="Explore my portfolio" /></a>
+  <a href="https://amandajauregui.is-a.dev/"><img src="assets/purple/link-portfolio.svg" width="150" alt="Explore my portfolio" /></a>
   <a href="https://wa.me/5521978911990/"><img src="assets/purple/link-whatsapp.svg" width="150" alt="Talk to me on WhatsApp" /></a>
 </p>
 
