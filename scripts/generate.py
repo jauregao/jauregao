@@ -53,12 +53,12 @@ STACK = [
 ]
 
 PROJECTS = [
-    ("product-manager", "jauregao/desafio-tec-coderlab",
-     "Product management app: NestJS + Prisma API and a React Router front end.",
-     "TypeScript", ["nestjs", "prisma", "postgres"]),
-    ("move-backend", "Move-HandsOn/move-backend",
-     "API of Move, a social network for athletes.",
-     "TypeScript", ["nestjs", "prisma", "jwt"]),
+    ("nankora-web", "jauregao/nankora-web",
+     "Angular front end for Nankora: tattoo artist pages, quotes, booking and AI chat.",
+     "TypeScript", ["angular", "scss", "vitest"]),
+    ("nankora-api", "jauregao/nankora-api",
+     "Multi-tenant quoting and booking platform for tattoo artists, with a RAG assistant.",
+     "C#", ["dotnet", "postgres", "kafka"]),
     ("finance-control", "jauregao/finance-control",
      "Personal finance app: NestJS/PostgreSQL API with web, mobile and desktop clients.",
      "TypeScript", ["next", "expo", "electron"]),
