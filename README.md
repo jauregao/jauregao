@@ -14,8 +14,8 @@
 <img src="assets/purple/projects.svg" width="100%" alt="Projects" />
 
 <p align="center">
-  <a href="https://github.com/jauregao/desafio-tec-coderlab"><img src="assets/purple/project-1.svg" width="49%" alt="Product Manager repository" /></a>
-  <a href="https://github.com/Move-HandsOn/move-backend"><img src="assets/purple/project-2.svg" width="49%" alt="Move back end, social network for athletes" /></a>
+  <a href="https://github.com/jauregao/nankora-web"><img src="assets/purple/project-1.svg" width="49%" alt="Nankora front end repository" /></a>
+  <a href="https://github.com/jauregao/nankora-api"><img src="assets/purple/project-2.svg" width="49%" alt="Nankora back end repository" /></a>
 </p>
 
 <p align="center">
